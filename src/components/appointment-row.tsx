@@ -39,7 +39,12 @@ export function AppointmentRow({
           </div>
         </div>
         <div className="min-w-0 flex-1">
-          <div className={cn("truncate font-semibold", cancelled && "text-muted-foreground line-through")}>
+          <div
+            className={cn(
+              "truncate font-semibold",
+              cancelled && "text-muted-foreground line-through",
+            )}
+          >
             {showClient ? (client?.name ?? "—") : (service?.name ?? "—")}
           </div>
           <div className="truncate text-sm text-muted-foreground">
@@ -57,7 +62,9 @@ export function AppointmentRow({
                 <Clock className="size-3" /> {formatDuration(service.duration)}
               </span>
             )}
-            {service && <span className="font-medium text-foreground">{formatPLN(service.price)}</span>}
+            {service && (
+              <span className="font-medium text-foreground">{formatPLN(service.price)}</span>
+            )}
             {appointment.notes && <span className="truncate italic">{appointment.notes}</span>}
           </div>
         </div>

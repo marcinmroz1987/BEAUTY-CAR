@@ -62,7 +62,12 @@ export function AppShell({ children }: { children: ReactNode }) {
     { to: "/", label: "Pulpit", short: "Pulpit", icon: LayoutDashboard },
     { to: "/kalendarz", label: "Kalendarz", short: "Kalendarz", icon: CalendarDays },
     { to: "/klienci", label: "Klienci", short: "Klienci", icon: Users },
-    { to: "/karty", label: terms.recordsNav, short: terms.recordsShort, icon: mode === "auto" ? Car : IdCard },
+    {
+      to: "/karty",
+      label: terms.recordsNav,
+      short: terms.recordsShort,
+      icon: mode === "auto" ? Car : IdCard,
+    },
     { to: "/uslugi", label: "Usługi i Cennik", short: "Usługi", icon: Tags },
   ] as const;
 

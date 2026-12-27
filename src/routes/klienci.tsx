@@ -5,7 +5,14 @@ import { toast } from "sonner";
 import { AppointmentRow } from "@/components/appointment-row";
 import { EmptyState, PageHeader, Panel } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -22,7 +29,10 @@ export const Route = createFileRoute("/klienci")({
       { title: "Klienci — BookFlow Pro" },
       { name: "description", content: "Baza klientów z telefonami, notatkami i historią wizyt." },
       { property: "og:title", content: "Klienci — BookFlow Pro" },
-      { property: "og:description", content: "Baza klientów z telefonami, notatkami i historią wizyt." },
+      {
+        property: "og:description",
+        content: "Baza klientów z telefonami, notatkami i historią wizyt.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -33,7 +43,8 @@ export const Route = createFileRoute("/klienci")({
 function ClientsPage() {
   const { q = "" } = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { clients, appointments, services, records, terms, addClient, openNewAppointment } = useBookflow();
+  const { clients, appointments, services, records, terms, addClient, openNewAppointment } =
+    useBookflow();
   const [historyId, setHistoryId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [form, setForm] = useState({ name: "", phone: "", notes: "" });
@@ -52,7 +63,12 @@ function ClientsPage() {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!form.name.trim() || !form.phone.trim()) return;
-    addClient({ name: form.name.trim(), phone: form.phone.trim(), email: "", notes: form.notes.trim() });
+    addClient({
+      name: form.name.trim(),
+      phone: form.phone.trim(),
+      email: "",
+      notes: form.notes.trim(),
+    });
     toast.success("Dodano do bazy klientów");
     setAdding(false);
     setForm({ name: "", phone: "", notes: "" });
@@ -75,7 +91,11 @@ function ClientsPage() {
           className="h-11 bg-card pl-9"
           value={q}
           onChange={(e) =>
-            navigate({ to: ".", search: e.target.value ? { q: e.target.value } : {}, replace: true })
+            navigate({
+              to: ".",
+              search: e.target.value ? { q: e.target.value } : {},
+              replace: true,
+            })
           }
         />
       </div>
@@ -89,31 +109,56 @@ function ClientsPage() {
               const visits = appointments.filter((a) => a.clientId === c.id).length;
               const own = records.filter((r) => r.clientId === c.id);
               return (
-                <li key={c.id} data-testid="client-row" className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center">
+                <li
+                  key={c.id}
+                  data-testid="client-row"
+                  className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center"
+                >
                   <div className="flex min-w-0 flex-1 items-start gap-3">
                     <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-sm font-bold text-accent-foreground">
-                      {c.name.split(" ").map((p) => p[0]).slice(0, 2).join("")}
+                      {c.name
+                        .split(" ")
+                        .map((p) => p[0])
+                        .slice(0, 2)
+                        .join("")}
                     </span>
                     <div className="min-w-0">
                       <div className="truncate font-semibold">{c.name}</div>
-                      <a href={`tel:${c.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary">
+                      <a
+                        href={`tel:${c.phone.replace(/\s/g, "")}`}
+                        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary"
+                      >
                         <Phone className="size-3.5" /> {c.phone}
                       </a>
                       <p className="mt-1 text-sm">
-                        <span className="font-medium text-muted-foreground">{terms.clientNotes}: </span>
+                        <span className="font-medium text-muted-foreground">
+                          {terms.clientNotes}:{" "}
+                        </span>
                         {c.notes || "—"}
                       </p>
                       <p className="mt-1 text-xs text-muted-foreground">
                         Wizyt: {visits}
-                        {own.length > 0 && ` · ${own.map((r) => `${r.title} (${r.identifier})`).join(", ")}`}
+                        {own.length > 0 &&
+                          ` · ${own.map((r) => `${r.title} (${r.identifier})`).join(", ")}`}
                       </p>
                     </div>
                   </div>
                   <div className="flex shrink-0 gap-2 pl-13 sm:pl-0">
-                    <Button variant="outline" size="sm" className="h-10" onClick={() => setHistoryId(c.id)}>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="h-10"
+                      onClick={() => setHistoryId(c.id)}
+                    >
                       <History className="size-4" /> Historia wizyt
                     </Button>
-                    <Button variant="ghost" size="icon" className="size-10 text-primary" aria-label={`Umów wizytę: ${c.name}`} onClick={() => openNewAppointment({ clientId: c.id })}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="size-10 text-primary"
+                      aria-label={`Umów wizytę: ${c.name}`}
+                      onClick={() => openNewAppointment({ clientId: c.id })}
+                    >
                       <CalendarPlus className="size-4" />
                     </Button>
                   </div>
@@ -129,7 +174,8 @@ function ClientsPage() {
           <DialogHeader>
             <DialogTitle>Historia wizyt — {historyClient?.name}</DialogTitle>
             <DialogDescription>
-              {history.length} wizyt · łącznie {formatPLN(estimateRevenue(history, services))} (bez anulowanych)
+              {history.length} wizyt · łącznie {formatPLN(estimateRevenue(history, services))} (bez
+              anulowanych)
             </DialogDescription>
           </DialogHeader>
           {history.length === 0 ? (
@@ -153,18 +199,40 @@ function ClientsPage() {
           <form onSubmit={submit} className="grid gap-4">
             <div className="grid gap-2">
               <Label htmlFor="c-name">Imię i nazwisko</Label>
-              <Input id="c-name" required className="h-11" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+              <Input
+                id="c-name"
+                required
+                className="h-11"
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+              />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="c-phone">Telefon</Label>
-              <Input id="c-phone" type="tel" required className="h-11" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+48 600 000 000" />
+              <Input
+                id="c-phone"
+                type="tel"
+                required
+                className="h-11"
+                value={form.phone}
+                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                placeholder="+48 600 000 000"
+              />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="c-notes">{terms.clientNotes}</Label>
-              <Textarea id="c-notes" rows={2} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder={terms.clientNotesPlaceholder} />
+              <Textarea
+                id="c-notes"
+                rows={2}
+                value={form.notes}
+                onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                placeholder={terms.clientNotesPlaceholder}
+              />
             </div>
             <DialogFooter>
-              <Button type="submit" className="h-11">Zapisz</Button>
+              <Button type="submit" className="h-11">
+                Zapisz
+              </Button>
             </DialogFooter>
           </form>
         </DialogContent>

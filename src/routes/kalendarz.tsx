@@ -58,7 +58,11 @@ function CalendarPage() {
   return (
     <>
       <PageHeader title="Kalendarz" subtitle="Plan wizyt — zmień status jednym kliknięciem.">
-        <div role="group" aria-label="Widok kalendarza" className="grid grid-cols-2 rounded-lg border bg-muted p-1">
+        <div
+          role="group"
+          aria-label="Widok kalendarza"
+          className="grid grid-cols-2 rounded-lg border bg-muted p-1"
+        >
           {(["dzien", "tydzien"] as const).map((v) => (
             <button
               key={v}
@@ -77,17 +81,33 @@ function CalendarPage() {
       </PageHeader>
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <Button variant="outline" size="icon" className="size-10" aria-label="Poprzedni" onClick={() => step(-1)}>
+        <Button
+          variant="outline"
+          size="icon"
+          className="size-10"
+          aria-label="Poprzedni"
+          onClick={() => step(-1)}
+        >
           <ChevronLeft className="size-4" />
         </Button>
-        <Button variant="outline" size="icon" className="size-10" aria-label="Następny" onClick={() => step(1)}>
+        <Button
+          variant="outline"
+          size="icon"
+          className="size-10"
+          aria-label="Następny"
+          onClick={() => step(1)}
+        >
           <ChevronRight className="size-4" />
         </Button>
         <Button variant="outline" className="h-10" onClick={() => go(today)}>
           Dziś
         </Button>
         <h2 className="ml-1 text-base font-semibold first-letter:uppercase">{rangeLabel}</h2>
-        <Button variant="ghost" className="ml-auto h-10 text-primary" onClick={() => openNewAppointment({ date: dateKey })}>
+        <Button
+          variant="ghost"
+          className="ml-auto h-10 text-primary"
+          onClick={() => openNewAppointment({ date: dateKey })}
+        >
           <Plus className="size-4" /> Dodaj w tym dniu
         </Button>
       </div>
@@ -100,7 +120,10 @@ function CalendarPage() {
               const prefix = `${String(h).padStart(2, "0")}:`;
               const items = dayAppointments.filter((a) => a.time.startsWith(prefix));
               return (
-                <li key={h} className="grid grid-cols-[3.25rem_minmax(0,1fr)] border-b last:border-b-0">
+                <li
+                  key={h}
+                  className="grid grid-cols-[3.25rem_minmax(0,1fr)] border-b last:border-b-0"
+                >
                   <div className="border-r px-2 py-3 text-right text-xs font-medium text-muted-foreground tabular-nums">
                     {prefix}00
                   </div>
@@ -123,7 +146,13 @@ function CalendarPage() {
           {weekDays.map((key) => {
             const items = sortByDateTime(appointments.filter((a) => a.date === key));
             return (
-              <Panel key={key} className={cn("min-w-0", key === today && "border-primary/50 ring-3 ring-primary/10")}>
+              <Panel
+                key={key}
+                className={cn(
+                  "min-w-0",
+                  key === today && "border-primary/50 ring-3 ring-primary/10",
+                )}
+              >
                 <button
                   type="button"
                   onClick={() => navigate({ to: ".", search: { widok: "dzien", data: key } })}
@@ -146,8 +175,12 @@ function CalendarPage() {
                           <span className="font-bold tabular-nums">{a.time}</span>
                           <StatusBadge appointment={a} />
                         </div>
-                        <div className="mt-1.5 truncate text-sm font-semibold">{getClient(a.clientId)?.name}</div>
-                        <div className="truncate text-muted-foreground">{getService(a.serviceId)?.name}</div>
+                        <div className="mt-1.5 truncate text-sm font-semibold">
+                          {getClient(a.clientId)?.name}
+                        </div>
+                        <div className="truncate text-muted-foreground">
+                          {getService(a.serviceId)?.name}
+                        </div>
                       </li>
                     ))}
                   </ul>

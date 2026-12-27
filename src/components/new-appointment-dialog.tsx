@@ -100,7 +100,12 @@ export function NewAppointmentDialog() {
     let clientName = clients.find((c) => c.id === clientId)?.name ?? "";
 
     if (isNew) {
-      const client = addClient({ name: newName.trim(), phone: newPhone.trim(), email: "", notes: "" });
+      const client = addClient({
+        name: newName.trim(),
+        phone: newPhone.trim(),
+        email: "",
+        notes: "",
+      });
       finalClientId = client.id;
       clientName = client.name;
       finalRecordId = null;
@@ -135,7 +140,9 @@ export function NewAppointmentDialog() {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Nowa wizyta</DialogTitle>
-          <DialogDescription>Tryb: {terms.modeLabel}. Wizyta trafi do kalendarza jako „Zaplanowana”.</DialogDescription>
+          <DialogDescription>
+            Tryb: {terms.modeLabel}. Wizyta trafi do kalendarza jako „Zaplanowana”.
+          </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={submit} className="grid gap-4" noValidate>
@@ -166,20 +173,53 @@ export function NewAppointmentDialog() {
             {isNew ? (
               <div className="grid gap-3 rounded-lg border bg-muted/50 p-3 sm:grid-cols-2">
                 <div className="grid gap-1.5">
-                  <Label htmlFor="na-name" className="text-xs">Imię i nazwisko</Label>
-                  <Input id="na-name" className="h-11 bg-card" value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="np. Ewa Nowicka" />
+                  <Label htmlFor="na-name" className="text-xs">
+                    Imię i nazwisko
+                  </Label>
+                  <Input
+                    id="na-name"
+                    className="h-11 bg-card"
+                    value={newName}
+                    onChange={(e) => setNewName(e.target.value)}
+                    placeholder="np. Ewa Nowicka"
+                  />
                 </div>
                 <div className="grid gap-1.5">
-                  <Label htmlFor="na-phone" className="text-xs">Telefon</Label>
-                  <Input id="na-phone" type="tel" className="h-11 bg-card" value={newPhone} onChange={(e) => setNewPhone(e.target.value)} placeholder="+48 600 000 000" />
+                  <Label htmlFor="na-phone" className="text-xs">
+                    Telefon
+                  </Label>
+                  <Input
+                    id="na-phone"
+                    type="tel"
+                    className="h-11 bg-card"
+                    value={newPhone}
+                    onChange={(e) => setNewPhone(e.target.value)}
+                    placeholder="+48 600 000 000"
+                  />
                 </div>
                 <div className="grid gap-1.5">
-                  <Label htmlFor="na-rec-title" className="text-xs">{terms.recordTitleLabel} (opcjonalnie)</Label>
-                  <Input id="na-rec-title" className="h-11 bg-card" value={newRecordTitle} onChange={(e) => setNewRecordTitle(e.target.value)} placeholder={terms.recordTitlePlaceholder} />
+                  <Label htmlFor="na-rec-title" className="text-xs">
+                    {terms.recordTitleLabel} (opcjonalnie)
+                  </Label>
+                  <Input
+                    id="na-rec-title"
+                    className="h-11 bg-card"
+                    value={newRecordTitle}
+                    onChange={(e) => setNewRecordTitle(e.target.value)}
+                    placeholder={terms.recordTitlePlaceholder}
+                  />
                 </div>
                 <div className="grid gap-1.5">
-                  <Label htmlFor="na-rec-id" className="text-xs">{terms.recordIdentifierLabel}</Label>
-                  <Input id="na-rec-id" className="h-11 bg-card" value={newRecordIdentifier} onChange={(e) => setNewRecordIdentifier(e.target.value)} placeholder={terms.recordIdentifierPlaceholder} />
+                  <Label htmlFor="na-rec-id" className="text-xs">
+                    {terms.recordIdentifierLabel}
+                  </Label>
+                  <Input
+                    id="na-rec-id"
+                    className="h-11 bg-card"
+                    value={newRecordIdentifier}
+                    onChange={(e) => setNewRecordIdentifier(e.target.value)}
+                    placeholder={terms.recordIdentifierPlaceholder}
+                  />
                 </div>
               </div>
             ) : (
@@ -247,21 +287,43 @@ export function NewAppointmentDialog() {
           <div className="grid grid-cols-2 gap-3">
             <div className="grid gap-2">
               <Label htmlFor="na-date">Data</Label>
-              <Input id="na-date" type="date" className="h-11" value={date} onChange={(e) => setDate(e.target.value)} />
+              <Input
+                id="na-date"
+                type="date"
+                className="h-11"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+              />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="na-time">Godzina</Label>
-              <Input id="na-time" type="time" step={300} className="h-11" value={time} onChange={(e) => setTime(e.target.value)} />
+              <Input
+                id="na-time"
+                type="time"
+                step={300}
+                className="h-11"
+                value={time}
+                onChange={(e) => setTime(e.target.value)}
+              />
             </div>
           </div>
 
           <div className="grid gap-2">
             <Label htmlFor="na-notes">Notatki</Label>
-            <Textarea id="na-notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Dodatkowe informacje do wizyty" />
+            <Textarea
+              id="na-notes"
+              rows={2}
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              placeholder="Dodatkowe informacje do wizyty"
+            />
           </div>
 
           {error && (
-            <p role="alert" className="rounded-lg border border-destructive/25 bg-destructive-soft px-3 py-2 text-sm text-destructive">
+            <p
+              role="alert"
+              className="rounded-lg border border-destructive/25 bg-destructive-soft px-3 py-2 text-sm text-destructive"
+            >
               {error}
             </p>
           )}

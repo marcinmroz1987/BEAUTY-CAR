@@ -63,7 +63,12 @@ export function NextStepButton({ appointment }: { appointment: Appointment }) {
   const { setStatus } = useBookflow();
   if (appointment.status === "zaplanowana") {
     return (
-      <Button size="sm" variant="outline" className="h-9" onClick={() => setStatus(appointment.id, "w_trakcie")}>
+      <Button
+        size="sm"
+        variant="outline"
+        className="h-9"
+        onClick={() => setStatus(appointment.id, "w_trakcie")}
+      >
         <Play className="size-3.5" /> Rozpocznij
       </Button>
     );

@@ -19,9 +19,15 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Pulpit — BookFlow Pro" },
-      { name: "description", content: "Dzisiejsze wizyty, szacowany przychód i statusy w BookFlow Pro." },
+      {
+        name: "description",
+        content: "Dzisiejsze wizyty, szacowany przychód i statusy w BookFlow Pro.",
+      },
       { property: "og:title", content: "Pulpit — BookFlow Pro" },
-      { property: "og:description", content: "Dzisiejsze wizyty, szacowany przychód i statusy w BookFlow Pro." },
+      {
+        property: "og:description",
+        content: "Dzisiejsze wizyty, szacowany przychód i statusy w BookFlow Pro.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -38,10 +44,25 @@ function Dashboard() {
   const active = todays.length - counts.anulowana;
 
   const stats = [
-    { label: "Wizyty dziś", value: String(todays.length), hint: `${counts.zaplanowana} jeszcze przed nami`, icon: CalendarClock },
-    { label: "Szacowany przychód dziś", value: formatPLN(revenue), hint: "bez wizyt anulowanych", icon: Banknote },
+    {
+      label: "Wizyty dziś",
+      value: String(todays.length),
+      hint: `${counts.zaplanowana} jeszcze przed nami`,
+      icon: CalendarClock,
+    },
+    {
+      label: "Szacowany przychód dziś",
+      value: formatPLN(revenue),
+      hint: "bez wizyt anulowanych",
+      icon: Banknote,
+    },
     { label: "W trakcie", value: String(counts.w_trakcie), hint: "obsługiwane teraz", icon: Timer },
-    { label: "Zakończone", value: `${counts.zakonczona} / ${active}`, hint: "z aktywnych wizyt", icon: CircleCheck },
+    {
+      label: "Zakończone",
+      value: `${counts.zakonczona} / ${active}`,
+      hint: "z aktywnych wizyt",
+      icon: CircleCheck,
+    },
   ];
 
   return (
@@ -60,7 +81,10 @@ function Dashboard() {
                 <s.icon className="size-4" />
               </span>
             </div>
-            <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums" data-testid={`stat-${s.label}`}>
+            <p
+              className="mt-2 text-2xl font-bold tracking-tight tabular-nums"
+              data-testid={`stat-${s.label}`}
+            >
               {s.value}
             </p>
             <p className="mt-0.5 text-xs text-muted-foreground">{s.hint}</p>
@@ -103,7 +127,10 @@ function Dashboard() {
                       <span className="font-semibold tabular-nums">{counts[s]}</span>
                     </div>
                     <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">
-                      <div className={`h-full rounded-full ${STATUS_DOT[s]}`} style={{ width: `${pct}%` }} />
+                      <div
+                        className={`h-full rounded-full ${STATUS_DOT[s]}`}
+                        style={{ width: `${pct}%` }}
+                      />
                     </div>
                   </li>
                 );
@@ -136,12 +163,16 @@ function UpcomingItem({ id }: { id: string }) {
   return (
     <li className="flex items-center gap-3 px-4 py-3 text-sm">
       <div className="w-16 shrink-0">
-        <div className="text-xs text-muted-foreground">{format(parseISO(a.date), "EEE d MMM", { locale: pl })}</div>
+        <div className="text-xs text-muted-foreground">
+          {format(parseISO(a.date), "EEE d MMM", { locale: pl })}
+        </div>
         <div className="font-semibold tabular-nums">{a.time}</div>
       </div>
       <div className="min-w-0">
         <div className="truncate font-medium">{getClient(a.clientId)?.name}</div>
-        <div className="truncate text-xs text-muted-foreground">{getService(a.serviceId)?.name}</div>
+        <div className="truncate text-xs text-muted-foreground">
+          {getService(a.serviceId)?.name}
+        </div>
       </div>
     </li>
   );
