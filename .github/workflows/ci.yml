@@ -9,7 +9,7 @@ on:
       - main
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   quality:
-    name: Lint, test and build
+    name: Format, lint, test and build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -33,16 +33,6 @@ jobs:
 
       - name: Format source files
         run: bunx prettier --write "src/**/*.{ts,tsx}" "vite.config.ts" "vitest.config.ts" "eslint.config.js"
-
-      - name: Commit formatting fixes
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src vite.config.ts vitest.config.ts eslint.config.js .prettierignore
-          if ! git diff --cached --quiet; then
-            git commit -m "style: apply Prettier formatting"
-            git push
-          fi
 
       - name: Lint
         run: bun run lint
