@@ -10,33 +10,73 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as KalendarzRouteImport } from './routes/kalendarz'
+import { Route as KartyRouteImport } from './routes/karty'
+import { Route as KlienciRouteImport } from './routes/klienci'
+import { Route as UslugiRouteImport } from './routes/uslugi'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KalendarzRoute = KalendarzRouteImport.update({
+  id: '/kalendarz',
+  path: '/kalendarz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KartyRoute = KartyRouteImport.update({
+  id: '/karty',
+  path: '/karty',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KlienciRoute = KlienciRouteImport.update({
+  id: '/klienci',
+  path: '/klienci',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UslugiRoute = UslugiRouteImport.update({
+  id: '/uslugi',
+  path: '/uslugi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/kalendarz': typeof KalendarzRoute
+  '/karty': typeof KartyRoute
+  '/klienci': typeof KlienciRoute
+  '/uslugi': typeof UslugiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/kalendarz': typeof KalendarzRoute
+  '/karty': typeof KartyRoute
+  '/klienci': typeof KlienciRoute
+  '/uslugi': typeof UslugiRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/kalendarz': typeof KalendarzRoute
+  '/karty': typeof KartyRoute
+  '/klienci': typeof KlienciRoute
+  '/uslugi': typeof UslugiRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/kalendarz' | '/karty' | '/klienci' | '/uslugi'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/kalendarz' | '/karty' | '/klienci' | '/uslugi'
+  id: '__root__' | '/' | '/kalendarz' | '/karty' | '/klienci' | '/uslugi'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  KalendarzRoute: typeof KalendarzRoute
+  KartyRoute: typeof KartyRoute
+  KlienciRoute: typeof KlienciRoute
+  UslugiRoute: typeof UslugiRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +88,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/kalendarz': {
+      id: '/kalendarz'
+      path: '/kalendarz'
+      fullPath: '/kalendarz'
+      preLoaderRoute: typeof KalendarzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/karty': {
+      id: '/karty'
+      path: '/karty'
+      fullPath: '/karty'
+      preLoaderRoute: typeof KartyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/klienci': {
+      id: '/klienci'
+      path: '/klienci'
+      fullPath: '/klienci'
+      preLoaderRoute: typeof KlienciRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uslugi': {
+      id: '/uslugi'
+      path: '/uslugi'
+      fullPath: '/uslugi'
+      preLoaderRoute: typeof UslugiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  KalendarzRoute: KalendarzRoute,
+  KartyRoute: KartyRoute,
+  KlienciRoute: KlienciRoute,
+  UslugiRoute: UslugiRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
