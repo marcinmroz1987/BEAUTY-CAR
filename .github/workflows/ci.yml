@@ -1,5 +1,7 @@
 name: CI
 
+# Independent project quality checks; no builder-specific tooling.
+
 on:
   push:
     branches:
