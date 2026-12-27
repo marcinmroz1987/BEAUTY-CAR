@@ -15,13 +15,13 @@ export interface Database {
       };
       companies: {
         Row: { id: string; name: string; business_type: BusinessType; created_by: string; created_at: string; updated_at: string };
-        Insert: { id?: string; name: string; business_type: BusinessType; created_by?: string; created_at?: string; updated_at?: string };
+        Insert: { id?: string; name: string; business_type: BusinessType; created_by: string; created_at?: string; updated_at?: string };
         Update: { name?: string; business_type?: BusinessType; updated_at?: string };
         Relationships: [];
       };
       company_members: {
         Row: { company_id: string; user_id: string; role: CompanyRole; created_at: string };
-        Insert: { company_id: string; user_id: string; role: CompanyRole; created_at?: string };
+        Insert: never;
         Update: never;
         Relationships: [];
       };
