@@ -9,6 +9,10 @@
 
 Aplikacja udostępnia typowanego klienta przeglądarkowego przez `getSupabaseBrowserClient()`. Integracja sesji SSR/cookies oraz pełny przepływ logowania będą kolejnym etapem — do tego czasu nie traktuj samego klienta przeglądarkowego jako kompletnej ochrony tras.
 
+## Kontrola jakości
+
+Przed wysłaniem zmian uruchamiane są formatowanie, lint, kontrola typów TypeScript, testy jednostkowe i build produkcyjny.
+
 ## Migracja bazy
 
 Migracja `supabase/migrations/202612270001_initial_saas_foundation.sql` tworzy:
