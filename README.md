@@ -1,26 +1,43 @@
-# Business Roots And Routes
+# BEAUTY-CAR
 
-I don't have a website yet. This is what I want to build first: A web app people sign in to.
+BEAUTY-CAR to aplikacja SaaS do zarządzania salonami beauty i warsztatami samochodowymi. Projekt jest rozwijany niezależnie, bez zależności od platformy Lovable.
 
-Ask me what you need to know about my business before you start.
+## Technologie
 
-This project was built with [Lovable](https://lovable.dev).
+- React 19 + TypeScript
+- TanStack Start i TanStack Router
+- Vite 8
+- Tailwind CSS 4
+- TanStack Query
+- Vitest
+- Bun jako menedżer pakietów
 
-## Build with Lovable
+## Wymagania
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/96c1a985-b71a-5b24-8906-b80b65167043).
+- Bun (wersja zgodna z CI)
+- Git
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## Uruchomienie lokalne
 
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```bash
+git clone https://github.com/marcinmroz1987/BEAUTY-CAR.git
+cd BEAUTY-CAR
+bun install
+bun run dev
 ```
+
+## Kontrola jakości
+
+```bash
+bun run lint
+bun run test
+bun run build
+```
+
+## Konfiguracja środowiska
+
+Lokalne zmienne środowiskowe przechowuj w pliku `.env` (nie commituj sekretów). Publiczne zmienne Vite z prefiksem `VITE_` są dostępne w kodzie przeglądarki — nie umieszczaj w nich kluczy prywatnych.
+
+## Kierunek rozwoju
+
+Docelowo aplikacja będzie obsługiwać wiele firm w jednym systemie, z oddzielnymi danymi tenantów, rolami użytkowników, rezerwacjami, płatnościami, fakturami i raportami.
