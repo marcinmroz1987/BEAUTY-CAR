@@ -1,6 +1,6 @@
 # BEAUTY-CAR
 
-BEAUTY-CAR to aplikacja SaaS do zarządzania salonami beauty i warsztatami samochodowymi. Projekt jest rozwijany niezależnie, bez zależności od platformy Lovable.
+BEAUTY-CAR to aplikacja SaaS do zarządzania salonami beauty i warsztatami samochodowymi. Projekt jest rozwijany niezależnie jako samodzielny produkt.
 
 ## Technologie
 
