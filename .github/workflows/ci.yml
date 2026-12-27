@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - "audit/**"
+      - "feature/**"
   pull_request:
     branches:
       - main
@@ -34,7 +35,7 @@ jobs:
         run: bun install --lockfile-only
 
       - name: Commit lockfile update
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/audit/')
+        if: github.event_name == 'push' && (startsWith(github.ref, 'refs/heads/audit/') || startsWith(github.ref, 'refs/heads/feature/'))
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
